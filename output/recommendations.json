@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T09:58:54.934725+00:00",
-  "my_networks_count": 53518,
+  "generated": "2026-12-06T21:38:47.266388+00:00",
+  "my_networks_count": 51696,
   "recommendations": [
     {
       "name": "firehol_level1",
@@ -17,7 +17,7 @@
       "description": "FireHOL Level 2 \u2013 broader coverage, more aggressive blocking",
       "url": "https://raw.githubusercontent.com/ktsaou/blocklist-ipsets/master/firehol_level2.netset",
       "type": "ip",
-      "total_networks": 15208,
+      "total_networks": 14771,
       "new_networks": 0,
       "your_coverage_pct": 100.0,
       "worth_adding": false
@@ -27,7 +27,7 @@
       "description": "FireHOL Level 3 \u2013 attackers, malware and spyware seen in the last 30 days",
       "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level3.netset",
       "type": "ip",
-      "total_networks": 12901,
+      "total_networks": 13175,
       "new_networks": 0,
       "your_coverage_pct": 100.0,
       "worth_adding": false
@@ -37,7 +37,7 @@
       "description": "Blocklist.de \u2013 IPs that attacked SSH, FTP, web servers in last 48h",
       "url": "https://lists.blocklist.de/lists/all.txt",
       "type": "ip",
-      "total_networks": 22395,
+      "total_networks": 22787,
       "new_networks": 0,
       "your_coverage_pct": 100.0,
       "worth_adding": false
