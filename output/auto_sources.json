@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T14:07:21.781020+00:00",
+  "generated": "2026-12-09T05:38:53.799344+00:00",
   "auto_enabled": true,
   "max_new_domains": 250000,
   "sources": [
@@ -9,12 +9,12 @@
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif-onlydomains.txt",
       "enabled": false,
       "first_seen": "2026-10-30",
-      "consecutive_ok": 11,
-      "last_total": 829075,
-      "last_new": 424956,
+      "consecutive_ok": 12,
+      "last_total": 825314,
+      "last_new": 554868,
       "fail_count": 0,
       "ineligible_count": 0,
-      "reason": "would exceed max_new_domains (259,164 in use + 424,956 new > 250,000)",
+      "reason": "would exceed max_new_domains (127,943 in use + 554,868 new > 250,000)",
       "live_fail_count": 0
     },
     {
@@ -23,9 +23,9 @@
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt",
       "enabled": true,
       "first_seen": "2026-10-30",
-      "consecutive_ok": 11,
-      "last_total": 394743,
-      "last_new": 259164,
+      "consecutive_ok": 12,
+      "last_total": 260463,
+      "last_new": 127943,
       "fail_count": 0,
       "ineligible_count": 0,
       "reason": "",
@@ -38,11 +38,11 @@
       "enabled": false,
       "first_seen": "2026-10-30",
       "consecutive_ok": 0,
-      "last_total": 1413,
-      "last_new": 690,
+      "last_total": 1401,
+      "last_new": 679,
       "fail_count": 0,
-      "ineligible_count": 11,
-      "reason": "only 690 new domains (needs 1000)",
+      "ineligible_count": 12,
+      "reason": "only 679 new domains (needs 1000)",
       "live_fail_count": 0
     },
     {
@@ -52,11 +52,11 @@
       "enabled": false,
       "first_seen": "2026-10-30",
       "consecutive_ok": 0,
-      "last_total": 10496,
-      "last_new": 1,
+      "last_total": 10108,
+      "last_new": 11,
       "fail_count": 0,
-      "ineligible_count": 11,
-      "reason": "only 1 new domains (needs 1000)",
+      "ineligible_count": 12,
+      "reason": "only 11 new domains (needs 1000)",
       "live_fail_count": 0
     },
     {
@@ -66,25 +66,25 @@
       "enabled": false,
       "first_seen": "2026-10-31",
       "consecutive_ok": 0,
-      "last_total": 146668,
-      "last_new": 64635,
+      "last_total": 149247,
+      "last_new": 65199,
       "fail_count": 0,
-      "ineligible_count": 7,
+      "ineligible_count": 8,
       "reason": "only 7.3% live (needs 50%)",
-      "live_fail_count": 7
+      "live_fail_count": 8
     },
     {
       "name": "shadowwhisperer_malware_list",
       "type": "dnsbl",
       "url": "https://github.com/ShadowWhisperer/BlockLists/raw/master/Lists/Malware",
-      "enabled": false,
+      "enabled": true,
       "first_seen": "2026-10-31",
-      "consecutive_ok": 3,
-      "last_total": 29600,
-      "last_new": 16667,
+      "consecutive_ok": 4,
+      "last_total": 27234,
+      "last_new": 16501,
       "fail_count": 0,
       "ineligible_count": 0,
-      "reason": "would exceed max_new_domains (259,164 in use + 16,667 new > 250,000)",
+      "reason": "",
       "live_fail_count": 0
     }
   ],
@@ -94,6 +94,12 @@
       "action": "added",
       "name": "hagezi_tif_medium",
       "detail": "199,206 new domains, eligible 2 runs in a row"
+    },
+    {
+      "time": "2026-12-09T05:38:53.799344+00:00",
+      "action": "added",
+      "name": "shadowwhisperer_malware_list",
+      "detail": "16,501 new domains, eligible 4 runs in a row"
     }
   ]
 }
