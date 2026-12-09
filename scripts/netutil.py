@@ -180,6 +180,21 @@ class CoverageIndex:
         i = bisect.bisect_right(self._starts, end) - 1
         return i >= 0 and self._ends[i] >= start
 
+    def covers(self, net):
+        """
+        True only if EVERY address of `net` is inside the base networks.
+        overlaps() is also True when a single address of the base touches a
+        large network, which is the wrong test for "is this list redundant":
+        a /24 with one covered IP still blocks 255 addresses nothing else does.
+        The ranges are merged, so full cover means one range holds the whole net.
+        """
+        if net.version != 4:
+            return False
+        start = int(net.network_address)
+        end = int(net.broadcast_address)
+        i = bisect.bisect_right(self._starts, start) - 1
+        return i >= 0 and self._ends[i] >= end
+
 
 # Liveness sampling: what share of a list's domains are still alive. Uses
 # AdGuard's Dead Domains Linter when it is installed (see discover.yml), and

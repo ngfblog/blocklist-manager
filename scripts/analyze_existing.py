@@ -83,7 +83,7 @@ def unique_domains(dns_lists):
 
 
 def unique_nets(ip_lists):
-    """Unique count per IP list, with the same overlap rules as compare.py."""
+    """Unique count per IP list: entries that other lists do not fully cover."""
     counts = []
     for i, entry in enumerate(ip_lists):
         others = set()
@@ -91,7 +91,8 @@ def unique_nets(ip_lists):
             if j != i:
                 others.update(other["entries"])
         index = CoverageIndex(others)
-        counts.append(sum(1 for n in entry["entries"] if not index.overlaps(n) and not is_excluded(n)))
+        # An entry is redundant only when other lists cover ALL of its addresses.
+        counts.append(sum(1 for n in entry["entries"] if not index.covers(n) and not is_excluded(n)))
     return counts
 
 
@@ -138,7 +139,7 @@ def cover_ok(kind, entry, group, plan_entries):
                        for d in entry["entries"])
     kept_index = CoverageIndex(set().union(*(e["entries"] for e in kept)))
     plan_index = CoverageIndex(set().union(*(e["entries"] for e in others_in_plan)))
-    return not any(not is_excluded(n) and not kept_index.overlaps(n) and plan_index.overlaps(n)
+    return not any(not is_excluded(n) and not kept_index.covers(n) and plan_index.covers(n)
                    for n in entry["entries"])
 
 
