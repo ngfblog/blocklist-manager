@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T00:30:00.080121+00:00",
+  "generated": "2026-12-20T00:30:00.068835+00:00",
   "source": "pfSense config.xml",
   "ip_lists": [
     "https://raw.githubusercontent.com/ipverse/country-ip-blocks/master/country/cn/ipv4-aggregated.txt",
