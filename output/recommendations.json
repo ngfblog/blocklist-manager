@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T21:04:43.578031+00:00",
-  "my_networks_count": 62301,
+  "generated": "2026-12-30T09:01:47.460266+00:00",
+  "my_networks_count": 62431,
   "recommendations": [
     {
       "name": "firehol_level1",
@@ -37,7 +37,7 @@
       "description": "Blocklist.de \u2013 IPs that attacked SSH, FTP, web servers in last 48h",
       "url": "https://lists.blocklist.de/lists/all.txt",
       "type": "ip",
-      "total_networks": 26384,
+      "total_networks": 25596,
       "new_networks": 0,
       "your_coverage_pct": 100.0,
       "worth_adding": false
