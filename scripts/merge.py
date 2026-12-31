@@ -39,6 +39,15 @@ KEY_PLACEHOLDER = "{ABUSECH_KEY}"
 # failing the whole run (abuse.ch has retired several public feeds).
 OPTIONAL_HOSTS = ("abuse.ch",)
 
+# Hagezi lists: the author's GitHub account can disappear (it did on
+# 2026-12-31), so every Hagezi URL also has the official GitLab mirror and
+# jsDelivr (which may serve an older cached copy) as alternatives.
+HAGEZI_GITHUB = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/"
+HAGEZI_MIRRORS = (
+    "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/",
+    "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/",
+)
+
 # Fallback URLs: if the primary URL fails, try the alternatives in order
 FALLBACKS = {
     "https://small.oisd.nl": [
@@ -48,14 +57,6 @@ FALLBACKS = {
     "https://big.oisd.nl": [
         "https://big.oisd.nl",
         "https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_big.txt",
-    ],
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt": [
-        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt",
-        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt",
-    ],
-    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt": [
-        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt",
-        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.mini-onlydomains.txt",
     ],
 }
 
@@ -138,12 +139,20 @@ def resolve_url(url):
     return url.replace(KEY_PLACEHOLDER, ABUSECH_KEY)
 
 
+def candidate_urls(url, real_url):
+    """All addresses to try for a list, in order of preference."""
+    if url.startswith(HAGEZI_GITHUB):
+        path = url[len(HAGEZI_GITHUB):]
+        return [url] + [mirror + path for mirror in HAGEZI_MIRRORS]
+    return FALLBACKS.get(url, [real_url])
+
+
 def download(url, label):
     print(f"  Downloading: {redact(label)}")
     real_url = resolve_url(url)
     if real_url is None:
         raise RuntimeError(f"Failed to download {label}: ABUSECH_KEY secret is not set")
-    urls = FALLBACKS.get(url, [real_url])
+    urls = candidate_urls(url, real_url)
     # Prefer HTTPS: if a list is configured with http://, try https:// first
     # and fall back to the original URL only if HTTPS is not available.
     expanded = []
